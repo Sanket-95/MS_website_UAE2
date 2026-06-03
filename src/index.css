@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  body {
+    /* light mode */
+    background-color: #f5f8ff;
+    color: #0f172a;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  html.dark body {
+    background-color: #030817;
+    color: #f1f5f9;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Gold stroke text (outlined heading effect) */
+  .text-stroke-gold {
+    color: transparent;
+    -webkit-text-stroke: 2px #c9a84c;
+  }
+
+  /* Animated clip-path line reveal */
+  .line-reveal {
+    transform-origin: left center;
+  }
+
+  /* Ocean glow */
+  .ocean-glow {
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+  }
+}
+
+/* Rotating arc animation handled by Framer Motion */
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+.drift { animation: drift 6s ease-in-out infinite; }
